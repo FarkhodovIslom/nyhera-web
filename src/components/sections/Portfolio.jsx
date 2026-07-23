@@ -1,120 +1,104 @@
 
-import { motion, useInView } from 'framer-motion';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { SectionLabel } from '../ui/SectionLabel';
 import { Reveal } from '../ui/Reveal';
 import { projects } from '../../data/mockData';
 
-export function Portfolio() {
-  return (
-    <section id="work" className="section relative bg-elevated">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <SectionLabel number="02" title="Selected Work" />
-        
-        {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-16">
-          <Reveal>
-            <h2 className="font-display text-display-lg max-w-xl text-balance">
-              Projects that <span className="text-accent">speak</span> for us
-            </h2>
-          </Reveal>
-          <Reveal delay={0.2}>
-            <p className="font-body text-muted max-w-md text-balance">
-              A curated selection of our finest work. Each project represents our commitment 
-              to excellence and attention to detail.
-            </p>
-          </Reveal>
-        </div>
+const FILTERS = [
+  { key: 'all', label: 'All' },
+  { key: 'brand', label: 'Branding' },
+  { key: 'web', label: 'Web Apps' },
+  { key: 'mobile', label: 'Mobile' },
+];
 
-        {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
-          {projects.map((project, index) => (
-            <Reveal key={project.id} delay={index * 0.1}>
-              <ProjectCard project={project} index={index} />
-            </Reveal>
-          ))}
-        </div>
+function projectMatchesFilter(project, filter) {
+  if (filter === 'all') return true;
+  const cat = project.category.toLowerCase();
+  if (filter === 'brand') return cat.includes('brand');
+  if (filter === 'web') return cat.includes('web') || cat.includes('ui');
+  if (filter === 'mobile') return cat.includes('mobile');
+  return true;
+}
+
+export function Portfolio() {
+  const [active, setActive] = useState('all');
+  const visible = projects.filter((p) => projectMatchesFilter(p, active));
+
+  return (
+    <section
+      id="work"
+      className="py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-white/10"
+    >
+      <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <Reveal>
+          <div>
+            <span className="text-accent text-xs font-bold tracking-widest uppercase block mb-2">
+              02 / Selected Work
+            </span>
+            <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-text uppercase tracking-tight">
+              Recent Projects
+            </h2>
+          </div>
+        </Reveal>
+        <Reveal delay={0.15}>
+          <p className="text-muted text-sm sm:text-base max-w-md leading-relaxed">
+            A selection of digital products built for innovative teams and ambitious
+            founders.
+          </p>
+        </Reveal>
+      </div>
+
+      {/* Filter Tabs */}
+      <div className="flex items-center gap-1.5 p-1 rounded-xl bg-white/5 border border-white/10 w-fit mb-10 overflow-x-auto no-scrollbar">
+        {FILTERS.map((filter) => (
+          <button
+            key={filter.key}
+            onClick={() => setActive(filter.key)}
+            className={`min-h-[44px] min-w-[44px] px-4 flex items-center justify-center rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all ${
+              active === filter.key
+                ? 'bg-accent text-white'
+                : 'text-muted hover:text-text'
+            }`}
+          >
+            {filter.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Projects Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {visible.map((project, index) => (
+          <Reveal key={project.id} delay={index * 0.08}>
+            <ProjectCard project={project} />
+          </Reveal>
+        ))}
       </div>
     </section>
   );
 }
 
-function ProjectCard({ project, index }) {
-  const [isHovered, setIsHovered] = useState(false);
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
-
+function ProjectCard({ project }) {
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 60 }}
-      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 60 }}
-      transition={{ duration: 0.8, delay: index * 0.1, ease: [0.4, 0, 0.2, 1] }}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      className="group relative aspect-[4/3] overflow-hidden bg-bg cursor-pointer"
-    >
-      {/* Image */}
-      <motion.img
-        src={project.image}
-        alt={project.title}
-        className="absolute inset-0 w-full h-full object-cover"
-        animate={{ scale: isHovered ? 1.1 : 1 }}
-        transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
-      />
-
-      {/* Overlay */}
-      <motion.div
-        className="absolute inset-0 bg-gradient-to-t from-bg via-bg/50 to-transparent"
-        animate={{ opacity: isHovered ? 1 : 0.7 }}
-        transition={{ duration: 0.4 }}
-      />
-
-      {/* Accent Glow */}
-      <motion.div
-        className="absolute w-64 h-64 rounded-full blur-3xl"
-        style={{ background: project.color }}
-        animate={{
-          opacity: isHovered ? 0.3 : 0,
-          x: isHovered ? 50 : 0,
-          y: isHovered ? -30 : 0,
-        }}
-        transition={{ duration: 0.5 }}
-      />
-
-      {/* Content */}
-      <div className="absolute inset-0 p-6 lg:p-8 flex flex-col justify-end">
-        <div className="flex items-center justify-between">
-          <div>
-            <span className="font-mono text-xs uppercase tracking-widest text-muted mb-2 block">
-              {project.category} — {project.year}
-            </span>
-            <h3 className="font-display text-2xl lg:text-3xl text-text group-hover:text-accent transition-colors">
-              {project.title}
-            </h3>
-          </div>
-          <motion.div
-            animate={{ 
-              x: isHovered ? 0 : 20,
-              opacity: isHovered ? 1 : 0,
-            }}
-            transition={{ duration: 0.3 }}
-            className="w-12 h-12 border border-accent rounded-full flex items-center justify-center"
-          >
-            <ArrowUpRight className="w-5 h-5 text-accent" />
-          </motion.div>
-        </div>
+    <div className="group cursor-pointer">
+      <div className="relative overflow-hidden rounded-2xl bg-elevated border border-white/10 aspect-[16/10] mb-4">
+        <img
+          src={project.image}
+          alt={project.title}
+          className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60" />
       </div>
-
-      {/* Border */}
-      <motion.div
-        className="absolute inset-0 border border-transparent"
-        animate={{ 
-          borderColor: isHovered ? project.color : 'transparent',
-        }}
-        transition={{ duration: 0.4 }}
-      />
-    </motion.div>
+      <div className="flex items-center justify-between">
+        <div>
+          <span className="text-[10px] text-accent font-extrabold uppercase tracking-wider block mb-1">
+            {project.category} — {project.year}
+          </span>
+          <h3 className="font-display font-extrabold text-xl text-text group-hover:text-accent transition-colors uppercase">
+            {project.title}
+          </h3>
+        </div>
+        <ArrowUpRight className="w-5 h-5 text-muted group-hover:text-text transition-colors" />
+      </div>
+    </div>
   );
 }

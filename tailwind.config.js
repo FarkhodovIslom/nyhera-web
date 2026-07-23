@@ -1,4 +1,3 @@
-
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -8,29 +7,31 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: '#0a0a0a',
-        elevated: '#121212',
-        surface: '#1a1a1a',
-        accent: '#d41c4b',
-        'accent-dim': 'rgba(212,28,75,0.15)',
-        'accent-glow': 'rgba(212,28,75,0.4)',
-        text: '#f5f5f5',
+        bg: '#08080A',
+        elevated: '#0F0F13',
+        surface: '#14141A',
+        accent: '#FF2A5F',
+        'accent-dark': '#D91E4C',
+        'accent-dim': 'rgba(255, 42, 95, 0.15)',
+        'accent-glow': 'rgba(255, 42, 95, 0.4)',
+        text: '#E2E8F0',
         muted: '#888888',
-        border: 'rgba(255,255,255,0.06)',
+        border: 'rgba(255, 255, 255, 0.08)',
+        'border-hover': 'rgba(255, 42, 95, 0.4)',
       },
       fontFamily: {
-        display: ['"Clash Display"', 'sans-serif'],
-        body: ['"Satoshi"', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
+        sans: ['"Nunito Sans"', 'sans-serif'],
+        display: ['"Nunito Sans"', 'sans-serif'],
+        mono: ['"Nunito Sans"', 'sans-serif'],
       },
       fontSize: {
-        'display-xl': ['clamp(3rem, 8vw, 7rem)', { lineHeight: '1.05', letterSpacing: '-0.03em' }],
-        'display-lg': ['clamp(2rem, 5vw, 4rem)', { lineHeight: '1.1', letterSpacing: '-0.02em' }],
-        'display-md': ['clamp(1.5rem, 3vw, 2.5rem)', { lineHeight: '1.15', letterSpacing: '-0.01em' }],
+        'display-xl': ['clamp(3rem, 8vw, 7rem)', { lineHeight: '1.02', letterSpacing: '-0.03em' }],
+        'display-lg': ['clamp(2.25rem, 5vw, 4.5rem)', { lineHeight: '1.05', letterSpacing: '-0.02em' }],
+        'display-md': ['clamp(1.5rem, 3vw, 2.5rem)', { lineHeight: '1.1', letterSpacing: '-0.01em' }],
       },
       spacing: {
-        'section': '10rem',
-        'section-sm': '6rem',
+        'section': '6rem',
+        'section-sm': '4rem',
       },
       animation: {
         'grain': 'grain 8s steps(10) infinite',

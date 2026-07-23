@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NYTHERA — Digital Studio & Design Engineering</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#FF2A5F',
+                            redDark: '#D91E4C',
+                            dark: '#08080A',
+                            surface: '#0F0F13',
+                            card: '#14141A',
+                            border: 'rgba(255, 255, 255, 0.08)',
+                            borderHover: 'rgba(255, 42, 95, 0.4)'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #08080A;
+            color: #E2E8F0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Apple HIG Liquid Glass floating layers */
+        .liquid-glass {
+            background: rgba(15, 15, 19, 0.7);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .liquid-glass-card {
+            background: rgba(20, 20, 26, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .liquid-glass-card:hover {
+            border-color: rgba(255, 42, 95, 0.35);
+            background: rgba(24, 24, 32, 0.7);
+            transform: translateY(-2px);
+        }
+
+        /* Min touch target size per HIG standards (44pt) */
+        .min-touch-target {
+            min-height: 44px;
+            min-width: 44px;
+        }
+
+        /* Hide scrollbars for clean UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="relative bg-brand-dark selection:bg-brand-red selection:text-white">
+
+    <!-- FLOATING LIQUID-GLASS NAVIGATION BAR -->
+    <header class="fixed top-0 left-0 right-0 z-50 px-4 sm:px-8 py-5 transition-all duration-300" id="main-header">
+        <div class="max-w-6xl mx-auto">
+            <nav class="liquid-glass rounded-full px-6 py-3 flex items-center justify-between shadow-2xl">
+                <!-- Brand Logo -->
+                <a href="#hero" class="flex items-center gap-2 group min-touch-target">
+                    <span class="font-display font-bold text-xl tracking-tight text-white group-hover:text-brand-red transition-colors">
+                        NYTHERA<span class="text-brand-red">.</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <div class="hidden md:flex items-center space-x-8 text-xs font-semibold tracking-wider text-neutral-400 uppercase">
+                    <a href="#services" class="hover:text-white transition-colors py-2">Services</a>
+                    <a href="#work" class="hover:text-white transition-colors py-2">Work</a>
+                    <a href="#process" class="hover:text-white transition-colors py-2">Process</a>
+                    <a href="#team" class="hover:text-white transition-colors py-2">Team</a>
+                    <a href="#contact" class="hover:text-white transition-colors py-2">Contact</a>
+                </div>
+
+                <!-- Primary CTA Button -->
+                <div class="flex items-center gap-3">
+                    <a href="#contact" class="min-touch-target inline-flex items-center justify-center px-5 py-2 rounded-full bg-brand-red hover:bg-brand-redDark text-white font-display font-semibold text-xs tracking-wider uppercase transition-all transform hover:scale-[1.02] active:scale-[0.98]">
+                        Start Project
+                    </a>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="md:hidden min-touch-target p-2 rounded-full text-neutral-300 hover:text-white focus:outline-none" aria-label="Toggle menu">
+                        <svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                        <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </nav>
+
+            <!-- Mobile Drawer Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-3 liquid-glass rounded-3xl p-6 space-y-3">
+                <a href="#services" class="mobile-nav-link block px-4 py-3 rounded-xl hover:bg-white/5 text-sm font-medium text-neutral-200">Services</a>
+                <a href="#work" class="mobile-nav-link block px-4 py-3 rounded-xl hover:bg-white/5 text-sm font-medium text-neutral-200">Work</a>
+                <a href="#process" class="mobile-nav-link block px-4 py-3 rounded-xl hover:bg-white/5 text-sm font-medium text-neutral-200">Process</a>
+                <a href="#team" class="mobile-nav-link block px-4 py-3 rounded-xl hover:bg-white/5 text-sm font-medium text-neutral-200">Team</a>
+                <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl hover:bg-white/5 text-sm font-medium text-neutral-200">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative pt-36 pb-20 md:pt-48 md:pb-32 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto flex flex-col items-center text-center">
+        
+        <!-- Subtle Status Badge -->
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full liquid-glass border border-white/10 mb-8">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span class="text-[11px] font-mono tracking-widest text-neutral-300 uppercase">AVAILABLE FOR NEW PROJECTS</span>
+        </div>
+
+        <!-- Main Headline -->
+        <h1 class="font-display font-bold text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight uppercase leading-[1.02] text-white max-w-5xl mb-8">
+            We build digital products that <span class="text-brand-red font-extrabold italic">stand apart</span>.
+        </h1>
+
+        <!-- Subheading -->
+        <p class="text-neutral-400 text-base sm:text-lg md:text-xl max-w-2xl font-normal leading-relaxed mb-12">
+            An elite collective of product designers and full-stack engineers crafting high-performance digital platforms, brand identities, and custom web software.
+        </p>
+
+        <!-- CTA Action Buttons -->
+        <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto mb-20">
+            <a href="#work" class="w-full sm:w-auto min-touch-target px-8 py-3.5 rounded-xl bg-brand-red hover:bg-brand-redDark text-white font-display font-semibold text-xs tracking-wider uppercase transition-all flex items-center justify-center gap-2">
+                <span>View Portfolio</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+            </a>
+            <a href="#contact" class="w-full sm:w-auto min-touch-target px-8 py-3.5 rounded-xl border border-white/15 hover:border-brand-red text-white font-display font-semibold text-xs tracking-wider uppercase transition-all flex items-center justify-center">
+                Get In Touch
+            </a>
+        </div>
+
+        <!-- Key Metrics Bar -->
+        <div class="w-full grid grid-cols-1 sm:grid-cols-3 gap-6 pt-10 border-t border-white/10">
+            <div class="text-center sm:text-left">
+                <span class="font-display font-bold text-3xl sm:text-4xl text-white block mb-1">50+</span>
+                <span class="text-xs font-mono text-neutral-500 uppercase tracking-wider">Completed Projects</span>
+            </div>
+            <div class="text-center sm:text-left">
+                <span class="font-display font-bold text-3xl sm:text-4xl text-brand-red block mb-1">100%</span>
+                <span class="text-xs font-mono text-neutral-500 uppercase tracking-wider">Client Retention</span>
+            </div>
+            <div class="text-center sm:text-left">
+                <span class="font-display font-bold text-3xl sm:text-4xl text-white block mb-1">Global</span>
+                <span class="text-xs font-mono text-neutral-500 uppercase tracking-wider">Remote Execution</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 01 /// SERVICES SECTION -->
+    <section id="services" class="py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-white/10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+            <div>
+                <span class="text-brand-red font-mono text-xs font-bold tracking-widest uppercase block mb-2">01 / SERVICES</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-white uppercase tracking-tight">Capabilities</h2>
+            </div>
+            <p class="text-neutral-400 text-sm sm:text-base max-w-md leading-relaxed">
+                End-to-end digital product design and software development tailored to scale your vision.
+            </p>
+        </div>
+
+        <!-- 2x2 Clean Services Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <!-- Service 1 -->
+            <div class="liquid-glass-card rounded-2xl p-8 flex flex-col justify-between cursor-pointer group" onclick="openServiceModal('Brand Strategy & Identity')">
+                <div>
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="font-mono text-xs text-brand-red font-bold">01</span>
+                        <svg class="w-5 h-5 text-neutral-500 group-hover:text-brand-red transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H7M17 7V17"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-white uppercase mb-3">Brand Strategy & Identity</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-6">
+                        Comprehensive brand architecture, visual systems, motion graphic rules, and digital brand guidelines built for modern market recognition.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                    <span class="px-2.5 py-1 rounded bg-white/5 text-[11px] font-mono text-neutral-300">POSITIONING</span>
+                    <span class="px-2.5 py-1 rounded bg-white/5 text-[11px] font-mono text-neutral-300">VISUAL SYSTEM</span>
+                    <span class="px-2.5 py-1 rounded bg-white/5 text-[11px] font-mono text-neutral-300">GUIDELINES</span>
+                </div>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="liquid-glass-card rounded-2xl p-8 flex flex-col justify-between cursor-pointer group" onclick="openServiceModal('Web Architecture & Engineering')">
+                <div>
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="font-mono text-xs text-brand-red font-bold">02</span>
+                        <svg class="w-5 h-5 text-neutral-500 group-hover:text-brand-red transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H7M17 7V17"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-white uppercase mb-3">Web Architecture & Engineering</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-6">
+                        High-speed web platforms, SaaS applications, and interactive web tools engineered with modern frameworks, clean code, and zero fluff.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                    <span class="px-2.5 py-1 rounded bg-white/5 text-[11px] font-mono text-neutral-300">REACT / NEXT.JS</span>
+                    <span class="px-2.5 py-1 rounded bg-white/5 text-[11px] font-mono text-neutral-300">NODE.JS</span>
+                    <span class="px-2.5 py-1 rounded bg-white/5 text-[11px] font-mono text-neutral-300">TAILWIND</span>
+                </div>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="liquid-glass-card rounded-2xl p-8 flex flex-col justify-between cursor-pointer group" onclick="openServiceModal('UI/UX Product Design')">
+                <div>
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="font-mono text-xs text-brand-red font-bold">03</span>
+                        <svg class="w-5 h-5 text-neutral-500 group-hover:text-brand-red transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H7M17 7V17"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-white uppercase mb-3">UI/UX Product Design</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-6">
+                        User-focused interface architecture, interactive wireframes, and pixel-perfect design systems built strictly adhering to human interface guidelines.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                    <span class="px-2.5 py-1 rounded bg-white/5 text-[11px] font-mono text-neutral-300">RESEARCH</span>
+                    <span class="px-2.5 py-1 rounded bg-white/5 text-[11px] font-mono text-neutral-300">PROTOTYPING</span>
+                    <span class="px-2.5 py-1 rounded bg-white/5 text-[11px] font-mono text-neutral-300">DESIGN SYSTEMS</span>
+                </div>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="liquid-glass-card rounded-2xl p-8 flex flex-col justify-between cursor-pointer group" onclick="openServiceModal('Mobile Application Development')">
+                <div>
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="font-mono text-xs text-brand-red font-bold">04</span>
+                        <svg class="w-5 h-5 text-neutral-500 group-hover:text-brand-red transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H7M17 7V17"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-white uppercase mb-3">Mobile App Development</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-6">
+                        Native and cross-platform iOS and Android mobile software engineered for fluid 60fps performance and intuitive touch UX.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                    <span class="px-2.5 py-1 rounded bg-white/5 text-[11px] font-mono text-neutral-300">REACT NATIVE</span>
+                    <span class="px-2.5 py-1 rounded bg-white/5 text-[11px] font-mono text-neutral-300">FLUTTER</span>
+                    <span class="px-2.5 py-1 rounded bg-white/5 text-[11px] font-mono text-neutral-300">iOS / ANDROID</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 02 /// SELECTED WORK SECTION -->
+    <section id="work" class="py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-white/10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+            <div>
+                <span class="text-brand-red font-mono text-xs font-bold tracking-widest uppercase block mb-2">02 / SELECTED WORK</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-white uppercase tracking-tight">Recent Projects</h2>
+            </div>
+            <p class="text-neutral-400 text-sm sm:text-base max-w-md leading-relaxed">
+                A selection of digital products built for innovative teams and ambitious founders.
+            </p>
+        </div>
+
+        <!-- HIG Segmented Control Filter Tabs -->
+        <div class="flex items-center gap-1.5 p-1 rounded-xl bg-white/5 border border-white/10 w-fit mb-10 overflow-x-auto no-scrollbar">
+            <button onclick="filterProjects('all', this)" class="project-tab-btn active px-4 py-2 rounded-lg text-xs font-mono uppercase transition-all bg-brand-red text-white font-bold">All</button>
+            <button onclick="filterProjects('brand', this)" class="project-tab-btn px-4 py-2 rounded-lg text-xs font-mono uppercase transition-all text-neutral-400 hover:text-white">Branding</button>
+            <button onclick="filterProjects('web', this)" class="project-tab-btn px-4 py-2 rounded-lg text-xs font-mono uppercase transition-all text-neutral-400 hover:text-white">Web Apps</button>
+            <button onclick="filterProjects('mobile', this)" class="project-tab-btn px-4 py-2 rounded-lg text-xs font-mono uppercase transition-all text-neutral-400 hover:text-white">Mobile</button>
+        </div>
+
+        <!-- Work Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="projects-container">
+
+            <!-- Project Card 1 -->
+            <div class="project-item brand group cursor-pointer" onclick="openProjectModal('Luminary Finance', 'Fintech Branding & High-Yield Dashboard UI', 'BRANDING / WEB — 2024', 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop')">
+                <div class="relative overflow-hidden rounded-2xl bg-neutral-900 border border-white/10 aspect-[16/10] mb-4">
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop" 
+                         alt="Luminary Finance" 
+                         class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60"></div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] font-mono text-brand-red font-bold uppercase tracking-wider block mb-1">BRANDING / WEB — 2024</span>
+                        <h3 class="font-display font-bold text-xl text-white group-hover:text-brand-red transition-colors uppercase">LUMINARY FINANCE</h3>
+                    </div>
+                    <span class="text-neutral-500 group-hover:text-white transition-colors text-lg">↗</span>
+                </div>
+            </div>
+
+            <!-- Project Card 2 -->
+            <div class="project-item web group cursor-pointer" onclick="openProjectModal('Esencia Studio', 'Minimalist Architecture Showcase & Portfolio', 'WEB ENGINEERING — 2024', 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000&auto=format&fit=crop')">
+                <div class="relative overflow-hidden rounded-2xl bg-neutral-900 border border-white/10 aspect-[16/10] mb-4">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000&auto=format&fit=crop" 
+                         alt="Esencia Studio" 
+                         class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60"></div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] font-mono text-brand-red font-bold uppercase tracking-wider block mb-1">WEB ENGINEERING — 2024</span>
+                        <h3 class="font-display font-bold text-xl text-white group-hover:text-brand-red transition-colors uppercase">ESENCIA STUDIO</h3>
+                    </div>
+                    <span class="text-neutral-500 group-hover:text-white transition-colors text-lg">↗</span>
+                </div>
+            </div>
+
+            <!-- Project Card 3 -->
+            <div class="project-item web group cursor-pointer" onclick="openProjectModal('Vertex Systems', '3D Architectural & CAD Web Platform', 'WEB APP — 2023', 'https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1000&auto=format&fit=crop')">
+                <div class="relative overflow-hidden rounded-2xl bg-neutral-900 border border-white/10 aspect-[16/10] mb-4">
+                    <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1000&auto=format&fit=crop" 
+                         alt="Vertex Architecture" 
+                         class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60"></div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] font-mono text-brand-red font-bold uppercase tracking-wider block mb-1">WEB APP — 2023</span>
+                        <h3 class="font-display font-bold text-xl text-white group-hover:text-brand-red transition-colors uppercase">VERTEX SYSTEMS</h3>
+                    </div>
+                    <span class="text-neutral-500 group-hover:text-white transition-colors text-lg">↗</span>
+                </div>
+            </div>
+
+            <!-- Project Card 4 -->
+            <div class="project-item mobile brand group cursor-pointer" onclick="openProjectModal('Nova Health', 'Telemedicine & Health Metrics iOS App', 'MOBILE APP — 2023', 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop')">
+                <div class="relative overflow-hidden rounded-2xl bg-neutral-900 border border-white/10 aspect-[16/10] mb-4">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop" 
+                         alt="Nova Health" 
+                         class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60"></div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] font-mono text-brand-red font-bold uppercase tracking-wider block mb-1">MOBILE APP — 2023</span>
+                        <h3 class="font-display font-bold text-xl text-white group-hover:text-brand-red transition-colors uppercase">NOVA HEALTH</h3>
+                    </div>
+                    <span class="text-neutral-500 group-hover:text-white transition-colors text-lg">↗</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 03 /// PROCESS SECTION -->
+    <section id="process" class="py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-white/10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+            <div>
+                <span class="text-brand-red font-mono text-xs font-bold tracking-widest uppercase block mb-2">03 / METHODOLOGY</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-white uppercase tracking-tight">How We Deliver</h2>
+            </div>
+            <p class="text-neutral-400 text-sm sm:text-base max-w-md leading-relaxed">
+                A disciplined development workflow designed for predictability, quality, and speed.
+            </p>
+        </div>
+
+        <!-- Streamlined Process Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div class="p-6 rounded-2xl bg-white/[0.02] border border-white/5">
+                <span class="font-mono text-xs font-bold text-brand-red block mb-4">STEP 01</span>
+                <h3 class="font-display font-bold text-lg text-white uppercase mb-2">Discovery</h3>
+                <p class="text-xs text-neutral-400 leading-relaxed">Scope definition, technical architecture design, and sprint roadmap alignment.</p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white/[0.02] border border-white/5">
+                <span class="font-mono text-xs font-bold text-brand-red block mb-4">STEP 02</span>
+                <h3 class="font-display font-bold text-lg text-white uppercase mb-2">Design</h3>
+                <p class="text-xs text-neutral-400 leading-relaxed">High-fidelity UI components, human interface layout systems, and interactive prototypes.</p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white/[0.02] border border-white/5">
+                <span class="font-mono text-xs font-bold text-brand-red block mb-4">STEP 03</span>
+                <h3 class="font-display font-bold text-lg text-white uppercase mb-2">Engineering</h3>
+                <p class="text-xs text-neutral-400 leading-relaxed">Clean production code writing, API integrations, performance tuning, and unit testing.</p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white/[0.02] border border-white/5">
+                <span class="font-mono text-xs font-bold text-brand-red block mb-4">STEP 04</span>
+                <h3 class="font-display font-bold text-lg text-white uppercase mb-2">Deployment</h3>
+                <p class="text-xs text-neutral-400 leading-relaxed">Automated CI/CD deployment, security audit, domain setup, and ongoing platform maintenance.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 04 /// TEAM SECTION -->
+    <section id="team" class="py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-white/10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+            <div>
+                <span class="text-brand-red font-mono text-xs font-bold tracking-widest uppercase block mb-2">04 / THE TEAM</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-white uppercase tracking-tight">Engineering & Design</h2>
+            </div>
+            <p class="text-neutral-400 text-sm sm:text-base max-w-md leading-relaxed">
+                Direct access to seasoned engineers and designers — no middle management layers.
+            </p>
+        </div>
+
+        <!-- 4 Column Minimalist Team Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            <!-- Member 1 -->
+            <div class="liquid-glass-card rounded-2xl p-4 overflow-hidden group">
+                <div class="relative overflow-hidden rounded-xl aspect-[4/5] mb-4 bg-neutral-900">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop" 
+                         alt="Islombek Ravshanov" 
+                         class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500">
+                </div>
+                <div class="px-1">
+                    <h3 class="font-display font-bold text-base text-white uppercase mb-0.5">ISLOMBEK RAVSHANOV</h3>
+                    <p class="text-xs font-mono text-brand-red font-semibold uppercase">CREATIVE DIRECTOR</p>
+                </div>
+            </div>
+
+            <!-- Member 2 -->
+            <div class="liquid-glass-card rounded-2xl p-4 overflow-hidden group">
+                <div class="relative overflow-hidden rounded-xl aspect-[4/5] mb-4 bg-neutral-900">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop" 
+                         alt="Dilshod Zayniddinov" 
+                         class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500">
+                </div>
+                <div class="px-1">
+                    <h3 class="font-display font-bold text-base text-white uppercase mb-0.5">DILSHOD ZAYNIDDINOV</h3>
+                    <p class="text-xs font-mono text-brand-red font-semibold uppercase">LEAD PRODUCT DESIGNER</p>
+                </div>
+            </div>
+
+            <!-- Member 3 -->
+            <div class="liquid-glass-card rounded-2xl p-4 overflow-hidden group">
+                <div class="relative overflow-hidden rounded-xl aspect-[4/5] mb-4 bg-neutral-900">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=800&auto=format&fit=crop" 
+                         alt="Asadbek Alisherov" 
+                         class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500">
+                </div>
+                <div class="px-1">
+                    <h3 class="font-display font-bold text-base text-white uppercase mb-0.5">ASADBEK ALISHEROV</h3>
+                    <p class="text-xs font-mono text-brand-red font-semibold uppercase">FULL-STACK ENGINEER</p>
+                </div>
+            </div>
+
+            <!-- Member 4 -->
+            <div class="liquid-glass-card rounded-2xl p-4 overflow-hidden group">
+                <div class="relative overflow-hidden rounded-xl aspect-[4/5] mb-4 bg-neutral-900">
+                    <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=800&auto=format&fit=crop" 
+                         alt="Jaloliddin Ravshanov" 
+                         class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500">
+                </div>
+                <div class="px-1">
+                    <h3 class="font-display font-bold text-base text-white uppercase mb-0.5">JALOLIDDIN RAVSHANOV</h3>
+                    <p class="text-xs font-mono text-brand-red font-semibold uppercase">MOBILE ENGINEER</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 05 /// TESTIMONIALS SECTION -->
+    <section id="testimonials" class="py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-white/10">
+        <span class="text-brand-red font-mono text-xs font-bold tracking-widest uppercase block mb-8">05 / REVIEWS</span>
+        
+        <div class="liquid-glass rounded-3xl p-8 sm:p-12 border border-white/10 relative overflow-hidden">
+            <div id="testimonial-content" class="transition-opacity duration-300">
+                <blockquote class="font-display font-bold text-2xl sm:text-4xl text-white uppercase tracking-tight leading-snug mb-8">
+                    "NYTHERA delivered our mobile platform two weeks ahead of schedule. Their attention to design details and smooth execution set them apart."
+                </blockquote>
+
+                <div class="flex items-center justify-between pt-6 border-t border-white/10">
+                    <div>
+                        <h4 class="font-display font-bold text-sm text-white uppercase">SARAH CHEN</h4>
+                        <p class="text-xs font-mono text-neutral-400">CEO, LUMINARY FINANCE</p>
+                    </div>
+
+                    <!-- Navigation Arrows -->
+                    <div class="flex items-center gap-2">
+                        <button onclick="prevTestimonial()" class="min-touch-target p-2.5 rounded-lg bg-white/5 border border-white/10 text-white hover:bg-brand-red hover:border-brand-red transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                            </svg>
+                        </button>
+                        <button onclick="nextTestimonial()" class="min-touch-target p-2.5 rounded-lg bg-white/5 border border-white/10 text-white hover:bg-brand-red hover:border-brand-red transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 06 /// CONTACT SECTION -->
+    <section id="contact" class="py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-white/10">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+            
+            <div>
+                <span class="text-brand-red font-mono text-xs font-bold tracking-widest uppercase block mb-2">06 / CONTACT</span>
+                <h2 class="font-display font-bold text-4xl sm:text-6xl text-white uppercase tracking-tight mb-6">
+                    Let's Build <span class="text-brand-red italic">Together</span>.
+                </h2>
+                <p class="text-neutral-400 text-sm sm:text-base leading-relaxed mb-10 max-w-md">
+                    Ready to launch a new product or redesign an existing platform? Send us a brief and we'll reply within 24 hours.
+                </p>
+
+                <div class="space-y-4 mb-8 text-xs font-mono">
+                    <div class="flex items-center gap-3 text-neutral-300">
+                        <span class="text-brand-red">EMAIL:</span>
+                        <a href="mailto:hello@nythera.studio" class="hover:text-white transition-colors">hello@nythera.studio</a>
+                    </div>
+                    <div class="flex items-center gap-3 text-neutral-300">
+                        <span class="text-brand-red">LOCATION:</span>
+                        <span>Tashkent, Uzbekistan (UTC+5)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="liquid-glass rounded-2xl p-8 border border-white/10">
+                <form id="contact-form" class="space-y-5" onsubmit="handleFormSubmit(event)">
+                    <div>
+                        <label for="name" class="block text-[11px] font-mono font-bold text-neutral-400 uppercase mb-1.5">NAME</label>
+                        <input type="text" id="name" required placeholder="John Doe" 
+                               class="w-full min-touch-target px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-neutral-600 text-sm focus:outline-none focus:border-brand-red transition-colors">
+                    </div>
+
+                    <div>
+                        <label for="email" class="block text-[11px] font-mono font-bold text-neutral-400 uppercase mb-1.5">EMAIL</label>
+                        <input type="email" id="email" required placeholder="john@company.com" 
+                               class="w-full min-touch-target px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-neutral-600 text-sm focus:outline-none focus:border-brand-red transition-colors">
+                    </div>
+
+                    <div>
+                        <label for="message" class="block text-[11px] font-mono font-bold text-neutral-400 uppercase mb-1.5">PROJECT DETAILS</label>
+                        <textarea id="message" rows="4" required placeholder="Tell us about your project requirements..." 
+                                  class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-neutral-600 text-sm focus:outline-none focus:border-brand-red transition-colors resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full min-touch-target px-6 py-3.5 rounded-xl bg-brand-red hover:bg-brand-redDark text-white font-display font-semibold text-xs tracking-wider uppercase transition-all shadow-lg shadow-brand-red/20">
+                        Send Brief
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+            <span class="font-display font-bold text-lg text-white">NYTHERA<span class="text-brand-red">.</span></span>
+            <span class="text-xs text-neutral-500">© 2026 NYTHERA Studio. All rights reserved.</span>
+        </div>
+
+        <a href="#hero" class="text-xs font-mono text-neutral-400 hover:text-white transition-colors uppercase">
+            Back to top ↑
+        </a>
+    </footer>
+
+    <!-- INTERACTIVE MODAL FOR DETAILS -->
+    <div id="custom-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="liquid-glass rounded-2xl p-8 max-w-lg w-full border border-white/20 relative" id="modal-container">
+            <button onclick="closeModal()" class="absolute top-6 right-6 min-touch-target p-2 text-neutral-400 hover:text-white">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+            <span id="modal-tag" class="text-[10px] font-mono font-bold text-brand-red uppercase tracking-widest block mb-2">CATEGORY</span>
+            <h3 id="modal-title" class="font-display font-bold text-2xl text-white uppercase mb-3">Title</h3>
+            <p id="modal-desc" class="text-neutral-300 text-sm leading-relaxed mb-6">Details...</p>
+            <div id="modal-body" class="mb-6 rounded-xl overflow-hidden bg-neutral-900 border border-white/10 hidden">
+                <img id="modal-img" src="" alt="Preview" class="w-full h-48 object-cover">
+            </div>
+            <button onclick="closeModal()" class="w-full min-touch-target py-3 rounded-xl bg-brand-red text-white font-display font-semibold text-xs uppercase tracking-wider">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 liquid-glass rounded-xl px-5 py-3 border border-brand-red/50 shadow-2xl flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300">
+        <span class="w-2 h-2 rounded-full bg-brand-red"></span>
+        <p id="toast-text" class="text-xs font-mono text-white">Message sent successfully!</p>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const closeIcon = document.getElementById('close-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isOpen = !mobileMenu.classList.contains('hidden');
+            if (isOpen) {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            } else {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+            }
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            });
+        });
+
+        // Project Filtering
+        function filterProjects(category, btnElement) {
+            const buttons = document.querySelectorAll('.project-tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-brand-red', 'text-white', 'font-bold');
+                btn.classList.add('text-neutral-400');
+            });
+
+            btnElement.classList.remove('text-neutral-400');
+            btnElement.classList.add('bg-brand-red', 'text-white', 'font-bold');
+
+            const items = document.querySelectorAll('.project-item');
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Modal Controls
+        function openProjectModal(title, desc, tag, imgSrc) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-desc').innerText = desc;
+            document.getElementById('modal-tag').innerText = tag;
+            
+            const modalBody = document.getElementById('modal-body');
+            const modalImg = document.getElementById('modal-img');
+            
+            if (imgSrc) {
+                modalImg.src = imgSrc;
+                modalBody.classList.remove('hidden');
+            } else {
+                modalBody.classList.add('hidden');
+            }
+
+            const modal = document.getElementById('custom-modal');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+        }
+
+        function openServiceModal(serviceName) {
+            const serviceDetails = {
+                'Brand Strategy & Identity': 'Complete visual identity systems, brand positioning, logo systems, typography palettes, and brand guidelines for scaling companies.',
+                'Web Architecture & Engineering': 'Custom web applications and high-performance websites engineered with React, Next.js, and serverless infrastructure.',
+                'UI/UX Product Design': 'Human-centered user experience design, wireframing, high-fidelity prototypes, and component design systems.',
+                'Mobile Application Development': 'Cross-platform iOS and Android mobile software engineered for fluid performance and responsive touch controls.'
+            };
+
+            openProjectModal(serviceName, serviceDetails[serviceName] || 'Tailored solutions engineered to meet your business goals.', 'SERVICE OVERVIEW', null);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+        }
+
+        // Testimonial Carousel
+        const testimonials = [
+            {
+                quote: '"NYTHERA delivered our mobile platform two weeks ahead of schedule. Their attention to design details and smooth execution set them apart."',
+                author: 'SARAH CHEN',
+                role: 'CEO, LUMINARY FINANCE'
+            },
+            {
+                quote: '"The web engineering and design system built by NYTHERA gave us total confidence to pitch and raise our Series A funding round."',
+                author: 'MARCUS VANCE',
+                role: 'FOUNDER, ESENCIA STUDIO'
+            },
+            {
+                quote: '"Clean code, fast communication, and high-performance engineering. NYTHERA is our primary technical partner."',
+                author: 'ELENA ROSTOVA',
+                role: 'CTO, VERTEX SYSTEMS'
+            }
+        ];
+
+        let currentTestimonialIndex = 0;
+
+        function updateTestimonial() {
+            const content = document.getElementById('testimonial-content');
+            content.style.opacity = '0';
+            
+            setTimeout(() => {
+                const item = testimonials[currentTestimonialIndex];
+                content.querySelector('blockquote').innerText = item.quote;
+                content.querySelector('h4').innerText = item.author;
+                content.querySelector('p').innerText = item.role;
+                content.style.opacity = '1';
+            }, 200);
+        }
+
+        function nextTestimonial() {
+            currentTestimonialIndex = (currentTestimonialIndex + 1) % testimonials.length;
+            updateTestimonial();
+        }
+
+        function prevTestimonial() {
+            currentTestimonialIndex = (currentTestimonialIndex - 1 + testimonials.length) % testimonials.length;
+            updateTestimonial();
+        }
+
+        // Contact Form Handling
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            document.getElementById('contact-form').reset();
+            showToast('Project brief sent! We will reply within 24 hours.');
+        }
+
+        function showToast(text) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').innerText = text;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 4000);
+        }
+    </script>
+</body>
+</html>

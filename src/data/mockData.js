@@ -1,4 +1,6 @@
 
+import dilshod from './dilshod.jpg';
+
 export const services = [
   {
     id: 1,
@@ -70,7 +72,7 @@ export const team = [
     id: 1,
     name: 'Islombek Ravshanov',
     role: 'Creative Director',
-    avatar: 'https://i.guim.co.uk/img/media/1e3e5e2f6f3501befb629560ffe172a54ce3f016/139_98_2145_1287/master/2145.jpg?width=1200&height=900&quality=85&auto=format&fit=crop&s=3a8ca8f6e9d7ff74ce25564dbeba3ca8',
+    avatar: dilshod,
     social: {
       github: '#',
       linkedin: '#',
@@ -80,7 +82,7 @@ export const team = [
     id: 2,
     name: 'Dilshod Zayniddinov',
     role: 'Lead Designer',
-    avatar: 'https://www.billboard.com/wp-content/uploads/2024/10/Sean-Diddy-Combs-oct-2023-g-billboard-1548.jpg?w=942&h=628&crop=1',
+    avatar: dilshod,
     social: {
       github: '#',
       dribbble: '#',
@@ -90,17 +92,17 @@ export const team = [
     id: 3,
     name: 'Asadbek Alisherov',
     role: 'Full-Stack Developer',
-    avatar: 'https://preview.redd.it/what-unpopular-opinions-do-you-have-about-the-notorious-b-i-v0-d5cfs8qp1qma1.jpg?width=640&crop=smart&auto=webp&s=77d5942271b89aa95587c182212313c3fadedff6',
+    avatar: dilshod,
     social: {
       github: '#',
       linkedin: '#',
-    }, 
+    },
   },
   {
     id: 4,
     name: 'Jaloliddin Ravshanov',
     role: 'Mobile Developer',
-    avatar: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBAR0jcuEoerh3Hqboq6nARw0Mo-px0rGLdnwkKxVtTw&s',
+    avatar: dilshod,
     social: {
       twitter: '#',
       github: '#',
@@ -162,6 +164,5 @@ export const process = [
 export const stats = [
   { number: '50+', label: 'Projects Delivered' },
   { number: '98%', label: 'Client Satisfaction' },
-  { number: '8+', label: 'Years Combined' },
   { number: '24/7', label: 'Support Available' },
 ];

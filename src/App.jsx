@@ -1,7 +1,6 @@
 
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
-import { Cursor } from './components/ui/Cursor';
 import { Hero } from './components/sections/Hero';
 import { Services } from './components/sections/Services';
 import { Portfolio } from './components/sections/Portfolio';
@@ -15,10 +14,7 @@ function App() {
     <>
       {/* Grain Overlay */}
       <div className="grain" />
-      
-      {/* Custom Cursor */}
-      <Cursor />
-      
+
       {/* Navigation */}
       <Navbar />
       

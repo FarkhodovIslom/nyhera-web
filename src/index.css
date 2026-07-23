@@ -1,19 +1,20 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /* ===== CSS Variables ===== */
 :root {
-  --bg: #0a0a0a;
-  --elevated: #121212;
-  --surface: #1a1a1a;
-  --accent: #d41c4b;
-  --accent-dim: rgba(212, 28, 75, 0.15);
-  --accent-glow: rgba(212, 28, 75, 0.4);
-  --text: #f5f5f5;
+  --bg: #08080A;
+  --elevated: #0F0F13;
+  --surface: #14141A;
+  --accent: #FF2A5F;
+  --accent-dark: #D91E4C;
+  --accent-dim: rgba(255, 42, 95, 0.15);
+  --accent-glow: rgba(255, 42, 95, 0.4);
+  --text: #E2E8F0;
   --muted: #888888;
-  --border: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 42, 95, 0.4);
 }
 
 /* ===== Base Styles ===== */
@@ -30,11 +31,12 @@ html {
 }
 
 body {
-  font-family: 'Satoshi', sans-serif;
+  font-family: 'Nunito Sans', sans-serif;
   background-color: var(--bg);
   color: var(--text);
   overflow-x: hidden;
-  cursor: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* Custom Scrollbar */
@@ -54,7 +56,7 @@ body {
 /* Selection */
 ::selection {
   background: var(--accent);
-  color: var(--text);
+  color: #fff;
 }
 
 /* ===== Grain Overlay ===== */
@@ -74,46 +76,87 @@ body {
   mix-blend-mode: overlay;
 }
 
-/* ===== Custom Cursor ===== */
-.cursor-dot {
-  width: 8px;
-  height: 8px;
-  background: var(--accent);
+/* ===== Apple HIG Liquid Glass ===== */
+.liquid-glass {
+  background: rgba(15, 15, 19, 0.7);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.liquid-glass-card {
+  background: rgba(20, 20, 26, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.liquid-glass-card:hover {
+  border-color: rgba(255, 42, 95, 0.35);
+  background: rgba(24, 24, 32, 0.7);
+  transform: translateY(-2px);
+}
+
+/* iOS 26 Slider thumb — Liquid Glass material with specular highlight */
+.liquid-glass-thumb {
+  background: rgba(245, 245, 247, 0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 0.5px solid rgba(0, 0, 0, 0.08);
+  cursor: grab;
+  will-change: transform, box-shadow;
+}
+
+.liquid-glass-thumb:active {
+  cursor: grabbing;
+}
+
+/* Specular highlight (top sheen) on thumb */
+.liquid-glass-thumb::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
   border-radius: 50%;
-  position: fixed;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.7) 0%,
+    rgba(255, 255, 255, 0.15) 35%,
+    rgba(255, 255, 255, 0) 60%
+  );
   pointer-events: none;
-  z-index: 10000;
-  transform: translate(-50%, -50%);
-  transition: transform 0.1s ease, width 0.2s ease, height 0.2s ease;
 }
 
-.cursor-ring {
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--accent);
+/* Subtle inner ring for depth */
+.liquid-glass-thumb::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
   border-radius: 50%;
-  position: fixed;
+  background: radial-gradient(
+    circle at 35% 30%,
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(255, 255, 255, 0) 60%
+  );
   pointer-events: none;
-  z-index: 9999;
-  transform: translate(-50%, -50%);
-  transition: all 0.15s ease-out;
-  opacity: 0.5;
 }
 
-.cursor-ring.hover {
-  width: 60px;
-  height: 60px;
-  background: var(--accent-dim);
-  opacity: 1;
+/* Min touch target size per HIG standards (44pt) */
+.min-touch-target {
+  min-height: 44px;
+  min-width: 44px;
 }
 
-/* ===== Dot Grid Background ===== */
-.dot-grid {
-  background-image: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
-  background-size: 40px 40px;
+/* Hide scrollbars for clean UI */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
-/* ===== Accent Glow ===== */
+/* ===== Accent Glow (subtle radial) ===== */
 .accent-glow {
   position: absolute;
   width: 600px;
@@ -121,56 +164,24 @@ body {
   background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
   border-radius: 50%;
   filter: blur(80px);
-  opacity: 0.5;
+  opacity: 0.3;
   pointer-events: none;
-}
-
-/* ===== Link Hover Effect ===== */
-.link-hover {
-  position: relative;
-}
-
-.link-hover::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background: var(--accent);
-  transition: width 0.3s ease;
-}
-
-.link-hover:hover::after {
-  width: 100%;
-}
-
-/* ===== Card Hover ===== */
-.card-hover {
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.card-hover:hover {
-  background: var(--surface);
-  border-color: var(--accent);
-}
-
-/* ===== Text Gradient ===== */
-.text-gradient {
-  background: linear-gradient(135deg, var(--text) 0%, var(--muted) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
 }
 
 /* ===== Section Spacing ===== */
 .section {
-  padding: 8rem 0;
+  padding: 6rem 1.5rem;
 }
 
 @media (min-width: 768px) {
   .section {
-    padding: 10rem 0;
+    padding: 6rem 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding: 6rem 2rem;
   }
 }
 

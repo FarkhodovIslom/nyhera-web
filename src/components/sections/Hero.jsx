@@ -1,169 +1,98 @@
 
 import { motion } from 'framer-motion';
-import { ArrowDown, Sparkles } from 'lucide-react';
-import { Button } from '../ui/Button';
+import { ArrowRight, ArrowDown } from 'lucide-react';
+import { stats } from '../../data/mockData';
 
 export function Hero() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.3,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { y: 60, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: 0.8,
-        ease: [0.4, 0, 0.2, 1],
-      },
-    },
-  };
-
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-      {/* Background Elements */}
-      <div className="absolute inset-0 dot-grid opacity-40" />
-      
-      {/* Accent Glow */}
-      <div 
-        className="accent-glow"
-        style={{
-          top: '20%',
-          right: '-10%',
-        }}
-      />
-      <div 
-        className="accent-glow opacity-30"
-        style={{
-          bottom: '10%',
-          left: '-20%',
-        }}
-      />
-
-      {/* Large Background Number */}
-      <motion.span
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 0.03 }}
-        transition={{ duration: 1.5, delay: 1 }}
-        className="absolute font-display font-bold text-[30vw] leading-none select-none pointer-events-none"
+    <section
+      id="hero"
+      className="relative pt-36 pb-20 md:pt-48 md:pb-32 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto flex flex-col items-center text-center"
+    >
+      {/* Main Headline */}
+      <motion.h1
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.3 }}
+        className="font-display font-extrabold text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight uppercase leading-[1.02] text-text max-w-5xl mb-8"
       >
-        N
-      </motion.span>
+        We build digital products that{' '}
+        <span className="text-accent italic font-black">stand apart</span>.
+      </motion.h1>
 
-      {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 text-center">
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="max-w-5xl mx-auto"
-        >
-          {/* Badge */}
-          <motion.div 
-            variants={itemVariants}
-            className="inline-flex items-center gap-2 px-4 py-2 border border-border rounded-full mb-8"
-          >
-            <Sparkles className="w-4 h-4 text-accent" />
-            <span className="font-mono text-xs uppercase tracking-widest text-muted">
-              Premium Digital Studio
-            </span>
-          </motion.div>
+      {/* Subheading */}
+      <motion.p
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.45 }}
+        className="text-muted text-base sm:text-lg md:text-xl max-w-2xl font-normal leading-relaxed mb-12"
+      >
+        An elite collective of product designers and full-stack engineers crafting
+        high-performance digital platforms, brand identities, and custom web software.
+      </motion.p>
 
-          {/* Headline */}
-          <motion.h1 
-            variants={itemVariants}
-            className="font-display text-display-xl mb-8 text-balance"
-          >
-            We build digital products that{' '}
-            <span className="relative inline-block">
-              <span className="text-accent">don't</span>
-              <svg
-                className="absolute -bottom-2 left-0 w-full h-3"
-                viewBox="0 0 200 12"
-                fill="none"
-              >
-                <motion.path
-                  d="M2 8 Q50 2 100 8 T198 8"
-                  stroke="#d41c4b"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 1.2, delay: 1.5, ease: 'easeOut' }}
-                />
-              </svg>
-            </span>{' '}
-            blend in.
-          </motion.h1>
-
-          {/* Subtext */}
-          <motion.p 
-            variants={itemVariants}
-            className="font-body text-lg lg:text-xl text-muted max-w-2xl mx-auto mb-12 leading-relaxed"
-          >
-            A collective of designers and developers crafting exceptional digital experiences. 
-            We transform complex ideas into elegant, high-performance products.
-          </motion.p>
-
-          {/* CTA Buttons */}
-          <motion.div 
-            variants={itemVariants}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4"
-          >
-            <Button variant="primary" size="lg" href="#work">
-              View Our Work
-            </Button>
-            <Button variant="secondary" size="lg" href="#contact">
-              Get in Touch
-            </Button>
-          </motion.div>
-
-          {/* Meta Info */}
-          <motion.div 
-            variants={itemVariants}
-            className="mt-20 flex items-center justify-center gap-12"
-          >
-            <div className="text-center">
-              <span className="font-mono text-3xl font-bold text-accent">50+</span>
-              <p className="font-mono text-xs uppercase tracking-widest text-muted mt-1">Projects</p>
-            </div>
-            <div className="w-px h-12 bg-border" />
-            <div className="text-center">
-              <span className="font-mono text-3xl font-bold text-accent">98%</span>
-              <p className="font-mono text-xs uppercase tracking-widest text-muted mt-1">Satisfaction</p>
-            </div>
-            <div className="w-px h-12 bg-border" />
-            <div className="text-center">
-              <span className="font-mono text-3xl font-bold text-accent">24/7</span>
-              <p className="font-mono text-xs uppercase tracking-widest text-muted mt-1">Support</p>
-            </div>
-          </motion.div>
-        </motion.div>
-      </div>
-
-      {/* Scroll Indicator */}
+      {/* CTA Buttons */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 2, duration: 0.6 }}
-        className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        transition={{ duration: 0.7, delay: 0.6 }}
+        className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto mb-20"
       >
-        <span className="font-mono text-xs uppercase tracking-widest text-muted">Scroll</span>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+        <a
+          href="#work"
+          className="w-full sm:w-auto min-touch-target px-8 py-3.5 rounded-xl bg-accent hover:bg-accent-dark text-white font-display font-bold text-xs tracking-wider uppercase transition-all transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 shadow-lg shadow-accent/20"
         >
-          <ArrowDown className="w-5 h-5 text-muted" />
-        </motion.div>
+          <span>View Portfolio</span>
+          <ArrowRight className="w-4 h-4" />
+        </a>
+        <a
+          href="#contact"
+          className="w-full sm:w-auto min-touch-target px-8 py-3.5 rounded-xl border border-white/15 hover:border-accent text-text font-display font-bold text-xs tracking-wider uppercase transition-all flex items-center justify-center"
+        >
+          Get In Touch
+        </a>
       </motion.div>
+
+      {/* Key Metrics Bar */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.75 }}
+        className="w-full grid grid-cols-1 sm:grid-cols-3 gap-6 pt-10 border-t border-white/10"
+      >
+        {stats.map((stat, index) => (
+          <div key={stat.label} className="text-center">
+            <span
+              className={`font-display font-extrabold text-3xl sm:text-4xl block mb-1 ${
+                index === 1 ? 'text-accent' : 'text-text'
+              }`}
+            >
+              {stat.number}
+            </span>
+            <span className="text-[11px] font-bold text-muted uppercase tracking-wider">
+              {stat.label}
+            </span>
+          </div>
+        ))}
+      </motion.div>
+
+      {/* Scroll Indicator */}
+      <motion.a
+        href="#clients"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.2, duration: 0.6 }}
+        className="mt-16 flex flex-col items-center gap-2 text-muted hover:text-text transition-colors"
+        aria-label="Scroll to clients"
+      >
+        <span className="text-[10px] font-bold tracking-widest uppercase">Scroll</span>
+        <motion.div
+          animate={{ y: [0, 6, 0] }}
+          transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          <ArrowDown className="w-4 h-4" />
+        </motion.div>
+      </motion.a>
     </section>
   );
 }
