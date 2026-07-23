@@ -33,14 +33,17 @@ export function Navbar() {
           >
             {/* Brand */}
             <a href="#hero" className="flex items-center gap-2 group min-touch-target">
-              <img
-                src="/nythera_v1.png"
-                alt="Nythera"
-                width="28"
-                height="28"
-                loading="eager"
-                className="w-7 h-7 transition-transform group-hover:scale-105"
-              />
+              <picture>
+                <source srcSet="/nythera_v1.webp" type="image/webp" />
+                <img
+                  src="/nythera_v1.png"
+                  alt="Nythera"
+                  width="28"
+                  height="28"
+                  loading="eager"
+                  className="w-7 h-7 transition-transform group-hover:scale-105"
+                />
+              </picture>
               <span className="font-display font-extrabold text-xl tracking-tight text-text group-hover:text-accent transition-colors">
                 NYTHERA<span className="text-accent">.</span>
               </span>

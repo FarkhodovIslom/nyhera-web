@@ -19,13 +19,16 @@ export function NotFound() {
           transition={{ duration: 0.6 }}
           className="flex items-center justify-center gap-3 mb-10"
         >
-          <img
-            src="/nythera_v1.png"
-            alt="Nythera"
-            width="36"
-            height="36"
-            className="w-9 h-9"
-          />
+          <picture>
+            <source srcSet="/nythera_v1.webp" type="image/webp" />
+            <img
+              src="/nythera_v1.png"
+              alt="Nythera"
+              width="36"
+              height="36"
+              className="w-9 h-9"
+            />
+          </picture>
           <span className="font-display font-extrabold text-xl tracking-tight text-text">
             NYTHERA<span className="text-accent">.</span>
           </span>

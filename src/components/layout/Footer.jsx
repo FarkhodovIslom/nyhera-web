@@ -12,14 +12,17 @@ export function Footer() {
   return (
     <footer className="py-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div className="flex items-center gap-3">
-        <img
-          src="/nythera_v1.png"
-          alt="Nythera"
-          width="24"
-          height="24"
-          loading="lazy"
-          className="w-6 h-6"
-        />
+        <picture>
+          <source srcSet="/nythera_v1.webp" type="image/webp" />
+          <img
+            src="/nythera_v1.png"
+            alt="Nythera"
+            width="24"
+            height="24"
+            loading="lazy"
+            className="w-6 h-6"
+          />
+        </picture>
         <span className="font-display font-extrabold text-lg text-text">
           NYTHERA<span className="text-accent">.</span>
         </span>

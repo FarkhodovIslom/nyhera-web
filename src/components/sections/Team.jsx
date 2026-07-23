@@ -11,7 +11,7 @@ export function Team() {
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
         <Reveal>
           <div>
-            <span className="text-accent text-xs font-bold tracking-widest uppercase block mb-2">
+            <span className="text-muted text-xs font-bold tracking-widest uppercase block mb-2">
               04 / The Team
             </span>
             <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-text uppercase tracking-tight">
@@ -44,7 +44,7 @@ export function Team() {
                 <h3 className="font-display font-extrabold text-base text-text uppercase mb-0.5">
                   {member.name}
                 </h3>
-                <p className="text-[11px] text-accent font-extrabold uppercase tracking-wider">
+                <p className="text-[11px] text-muted font-extrabold uppercase tracking-wider">
                   {member.role}
                 </p>
               </div>

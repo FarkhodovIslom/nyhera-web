@@ -32,13 +32,16 @@ export function Preloader() {
             transition={{ duration: 0.35, delay: 0.08 }}
             className="flex items-center gap-3"
           >
-            <img
-              src="/nythera_v1.png"
-              alt=""
-              width="40"
-              height="40"
-              className="w-10 h-10"
-            />
+            <picture>
+              <source srcSet="/nythera_v1.webp" type="image/webp" />
+              <img
+                src="/nythera_v1.png"
+                alt=""
+                width="40"
+                height="40"
+                className="w-10 h-10"
+              />
+            </picture>
             <span className="font-display font-extrabold text-2xl sm:text-3xl text-text tracking-tight">
               NYTHERA<span className="text-accent">.</span>
             </span>

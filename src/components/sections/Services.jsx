@@ -13,7 +13,7 @@ export function Services() {
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
         <Reveal>
           <div>
-            <span className="text-accent text-xs font-bold tracking-widest uppercase block mb-2">
+            <span className="text-muted text-xs font-bold tracking-widest uppercase block mb-2">
               01 / Services
             </span>
             <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-text uppercase tracking-tight">
@@ -38,7 +38,7 @@ export function Services() {
             >
               <div>
                 <div className="flex items-center justify-between mb-6">
-                  <span className="text-[11px] text-accent font-extrabold tracking-wider">
+                  <span className="text-[11px] text-muted font-extrabold tracking-wider">
                     {service.number}
                   </span>
                   <ArrowUpRight className="w-5 h-5 text-muted group-hover:text-accent transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />

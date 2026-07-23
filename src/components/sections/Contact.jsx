@@ -30,7 +30,7 @@ export function Contact() {
         {/* Left: Heading + Contact Info */}
         <div>
           <Reveal>
-            <span className="text-accent text-xs font-bold tracking-widest uppercase block mb-2">
+            <span className="text-muted text-xs font-bold tracking-widest uppercase block mb-2">
               07 / Contact
             </span>
             <h2 className="font-display font-extrabold text-4xl sm:text-6xl text-text uppercase tracking-tight mb-6">
@@ -72,10 +72,10 @@ export function Contact() {
             className="liquid-glass rounded-2xl p-8 border border-white/10 space-y-5"
           >
             {/* Pricing Badge */}
-            <div className="flex items-center gap-2 text-[11px] font-extrabold text-accent uppercase tracking-wider">
+            <div className="flex items-center gap-2 text-[11px] font-extrabold text-muted uppercase tracking-wider">
               <span className="relative flex w-2 h-2">
-                <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-75 animate-ping" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
+                <span className="absolute inline-flex h-full w-full rounded-full bg-muted opacity-50 animate-ping" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-muted" />
               </span>
               Projects from $5,000 · Free 30-min discovery
             </div>

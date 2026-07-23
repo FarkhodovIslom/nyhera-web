@@ -11,7 +11,7 @@ export function Process() {
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
         <Reveal>
           <div>
-            <span className="text-accent text-xs font-bold tracking-widest uppercase block mb-2">
+            <span className="text-muted text-xs font-bold tracking-widest uppercase block mb-2">
               03 / Why Us
             </span>
             <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-text uppercase tracking-tight">
@@ -30,7 +30,7 @@ export function Process() {
         {process.map((step, index) => (
           <Reveal key={step.id} delay={index * 0.08}>
             <div className="group p-8 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-accent/35 hover:bg-white/[0.04] transition-all duration-300 h-full flex flex-col gap-4">
-              <span className="font-mono text-[11px] font-extrabold text-accent uppercase tracking-[0.3em]">
+              <span className="font-mono text-[11px] font-extrabold text-muted uppercase tracking-[0.3em]">
                 {step.number}
               </span>
               <h3 className="font-display font-extrabold text-2xl text-text group-hover:text-accent transition-colors tracking-tight">

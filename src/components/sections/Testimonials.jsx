@@ -22,7 +22,7 @@ export function Testimonials() {
       className="py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-white/10"
     >
       <Reveal>
-        <span className="text-accent text-xs font-bold tracking-widest uppercase block mb-8">
+        <span className="text-muted text-xs font-bold tracking-widest uppercase block mb-8">
           05 / Reviews
         </span>
       </Reveal>
@@ -82,6 +82,13 @@ export function Testimonials() {
                     <ChevronRight className="w-4 h-4" />
                   </button>
                 </div>
+              </div>
+
+              {/* Mobile swipe hint */}
+              <div className="mt-3 sm:hidden text-center">
+                <span className="text-[10px] font-extrabold text-muted/60 uppercase tracking-[0.3em]">
+                  ← Drag to explore →
+                </span>
               </div>
 
               {/* Position indicator */}

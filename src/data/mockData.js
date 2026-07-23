@@ -56,6 +56,12 @@ export const projects = [
     year: '2024',
     image: 'https://images.unsplash.com/photo-1614850523296-d8c1af93d400?w=800&q=80',
     color: '#ec4899',
+    tagline:
+      'A minimal, editorial-grade portfolio for a Mexico City architecture studio. Motion-led transitions and a custom typeface pairing.',
+    metrics: [
+      { value: '+180%', label: 'Inbound leads' },
+      { value: '4 mo', label: 'Build time' },
+    ],
   },
   {
     id: 3,
@@ -64,6 +70,12 @@ export const projects = [
     year: '2023',
     image: 'https://images.unsplash.com/photo-1614851099511-773084f6911d?w=800&q=80',
     color: '#14b8a6',
+    tagline:
+      'A 3D-enabled web platform for an architecture firm — interactive project viewer, parametric floor plans, and a custom CMS for non-technical staff.',
+    metrics: [
+      { value: '−72%', label: 'Bounce rate' },
+      { value: '12 wk', label: 'End-to-end' },
+    ],
   },
   {
     id: 4,
@@ -72,6 +84,12 @@ export const projects = [
     year: '2023',
     image: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&q=80',
     color: '#f59e0b',
+    tagline:
+      'A telemedicine iOS app with real-time vitals, async chat with specialists, and a calm, clinical design system.',
+    metrics: [
+      { value: '4.8★', label: 'App Store' },
+      { value: '8 wk', label: 'MVP launch' },
+    ],
   },
 ];
 

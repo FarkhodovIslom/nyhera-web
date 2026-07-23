@@ -16,7 +16,7 @@ export function FAQ() {
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
         <Reveal>
           <div>
-            <span className="text-accent text-xs font-bold tracking-widest uppercase block mb-2">
+            <span className="text-muted text-xs font-bold tracking-widest uppercase block mb-2">
               06 / FAQ
             </span>
             <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-text uppercase tracking-tight">
