@@ -71,6 +71,14 @@ export function Contact() {
             onSubmit={handleSubmit}
             className="liquid-glass rounded-2xl p-8 border border-white/10 space-y-5"
           >
+            {/* Pricing Badge */}
+            <div className="flex items-center gap-2 text-[11px] font-extrabold text-accent uppercase tracking-wider">
+              <span className="relative flex w-2 h-2">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-75 animate-ping" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
+              </span>
+              Projects from $5,000 · Free 30-min discovery
+            </div>
             <div>
               <label
                 htmlFor="name"

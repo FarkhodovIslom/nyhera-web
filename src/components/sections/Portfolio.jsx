@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Reveal } from '../ui/Reveal';
@@ -66,10 +65,13 @@ export function Portfolio() {
       </div>
 
       {/* Projects Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
         {visible.map((project, index) => (
           <Reveal key={project.id} delay={index * 0.08}>
-            <ProjectCard project={project} />
+            <ProjectCard
+              project={project}
+              featured={Boolean(project.featured) && active === 'all'}
+            />
           </Reveal>
         ))}
       </div>
@@ -77,37 +79,75 @@ export function Portfolio() {
   );
 }
 
-function ProjectCard({ project }) {
+function ProjectCard({ project, featured = false }) {
   // Build srcset from Unsplash URL (supports ?w= param)
   const baseSrc = project.image;
-  const srcset = [400, 800, 1200]
+  const srcset = [400, 800, 1200, 1800]
     .map((w) => `${baseSrc.replace(/([?&])w=\d+/, (_m, s) => `${s}w=${w}`)} ${w}w`)
     .join(', ');
 
   return (
-    <div className="group cursor-pointer">
-      <div className="relative overflow-hidden rounded-2xl bg-elevated border border-white/10 aspect-[16/10] mb-4">
+    <div
+      className={`group cursor-pointer ${
+        featured ? 'lg:col-span-3' : ''
+      }`}
+    >
+      <div
+        className={`relative overflow-hidden rounded-2xl bg-elevated border border-white/10 mb-4 ${
+          featured ? 'aspect-[21/9]' : 'aspect-[16/10]'
+        }`}
+      >
         <img
           src={baseSrc}
           srcSet={srcset}
-          sizes="(min-width: 1024px) 45vw, (min-width: 640px) 90vw, 100vw"
+          sizes={
+            featured
+              ? '(min-width: 1024px) 90vw, 100vw'
+              : '(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw'
+          }
           alt={project.title}
           loading="lazy"
           decoding="async"
           className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60" />
+        {featured && (
+          <span className="absolute top-4 left-4 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent text-white text-[10px] font-extrabold uppercase tracking-widest">
+            Featured Project
+          </span>
+        )}
       </div>
-      <div className="flex items-center justify-between">
-        <div>
+
+      <div className="flex items-start justify-between gap-4">
+        <div className="min-w-0">
           <span className="text-[10px] text-accent font-extrabold uppercase tracking-wider block mb-1">
             {project.category} — {project.year}
           </span>
-          <h3 className="font-display font-extrabold text-xl text-text group-hover:text-accent transition-colors uppercase">
+          <h3 className="font-display font-extrabold text-xl sm:text-2xl text-text group-hover:text-accent transition-colors uppercase">
             {project.title}
           </h3>
+          {featured && project.tagline && (
+            <p className="font-body text-muted text-sm leading-relaxed mt-2 max-w-2xl">
+              {project.tagline}
+            </p>
+          )}
         </div>
-        <ArrowUpRight className="w-5 h-5 text-muted group-hover:text-text transition-colors" />
+        {featured && project.metrics ? (
+          <div className="hidden sm:flex items-stretch gap-6 shrink-0 border-l border-white/10 pl-6">
+            {project.metrics.map((m) => (
+              <div key={m.label} className="text-right">
+                <span className="font-display font-extrabold text-xl text-accent block">
+                  {m.value}
+                </span>
+                <span className="text-[10px] font-bold text-muted uppercase tracking-wider">
+                  {m.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <ArrowUpRight className="w-5 h-5 text-muted group-hover:text-text transition-colors shrink-0 mt-2" />
+        )}
       </div>
     </div>
   );

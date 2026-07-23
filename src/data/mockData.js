@@ -40,6 +40,14 @@ export const projects = [
     year: '2024',
     image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&q=80',
     color: '#6366f1',
+    featured: true,
+    tagline:
+      'A full brand and product redesign for a next-gen investment platform — from logo system to a conversion-tuned dashboard.',
+    metrics: [
+      { value: '+340%', label: 'Conversion' },
+      { value: '−60%', label: 'Load time' },
+      { value: '4 mo', label: 'Launch to A' },
+    ],
   },
   {
     id: 2,
@@ -138,26 +146,30 @@ export const process = [
   {
     id: 1,
     number: '01',
-    title: 'Discover',
-    description: 'We dive deep into understanding your business, audience, and goals through research and strategic workshops.',
+    title: 'Async-first',
+    description:
+      'A 24-hour SLA on every message. Daily async Looms, weekly live demos, decisions written down. We work across NYC, London, and Tashkent hours without burning either side out.',
   },
   {
     id: 2,
     number: '02',
-    title: 'Design',
-    description: 'Concept development, wireframes, and high-fidelity designs that align with your brand and user needs.',
+    title: 'Senior-only squad',
+    description:
+      'No juniors, no middle management. The 4 people you meet on the discovery call are the 4 people building your product. Nothing on the invoice surprises you.',
   },
   {
     id: 3,
     number: '03',
-    title: 'Build',
-    description: 'Iterative development with continuous testing and refinement. We ship quality, not just code.',
+    title: 'Sprint-delivered',
+    description:
+      'Fixed-price 4-week sprints. Every Friday we ship something runnable on a real URL. If a sprint misses its promise, we do not bill it.',
   },
   {
     id: 4,
     number: '04',
-    title: 'Launch',
-    description: 'Seamless deployment, performance optimization, and ongoing support to ensure your success.',
+    title: 'Equity-friendly',
+    description:
+      'Open to deferred payment and equity for early-stage teams. We win when you win. Cash, equity, or a mix — we work out the structure that aligns incentives.',
   },
 ];
 
