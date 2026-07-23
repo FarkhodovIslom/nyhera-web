@@ -78,12 +78,22 @@ export function Portfolio() {
 }
 
 function ProjectCard({ project }) {
+  // Build srcset from Unsplash URL (supports ?w= param)
+  const baseSrc = project.image;
+  const srcset = [400, 800, 1200]
+    .map((w) => `${baseSrc.replace(/([?&])w=\d+/, (_m, s) => `${s}w=${w}`)} ${w}w`)
+    .join(', ');
+
   return (
     <div className="group cursor-pointer">
       <div className="relative overflow-hidden rounded-2xl bg-elevated border border-white/10 aspect-[16/10] mb-4">
         <img
-          src={project.image}
+          src={baseSrc}
+          srcSet={srcset}
+          sizes="(min-width: 1024px) 45vw, (min-width: 640px) 90vw, 100vw"
           alt={project.title}
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60" />

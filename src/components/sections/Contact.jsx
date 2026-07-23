@@ -31,7 +31,7 @@ export function Contact() {
         <div>
           <Reveal>
             <span className="text-accent text-xs font-bold tracking-widest uppercase block mb-2">
-              06 / Contact
+              07 / Contact
             </span>
             <h2 className="font-display font-extrabold text-4xl sm:text-6xl text-text uppercase tracking-tight mb-6">
               Let's Build <span className="text-accent italic">Together</span>.

@@ -166,3 +166,39 @@ export const stats = [
   { number: '98%', label: 'Client Satisfaction' },
   { number: '24/7', label: 'Support Available' },
 ];
+
+export const clients = [
+  { name: 'Luminary', style: 'serif' },
+  { name: 'ESENCIA', style: 'wide' },
+  { name: 'Vertex', style: 'mono' },
+  { name: 'nova/health', style: 'lower' },
+  { name: 'ARKIVE', style: 'upper' },
+  { name: 'Solara', style: 'italic' },
+];
+
+export const faq = [
+  {
+    q: 'What is your typical project timeline?',
+    a: 'Most projects ship in 6–10 weeks. A focused landing page or brand sprint can land in 3–4 weeks; a full custom platform with engineering runs 10–14 weeks. We share a detailed sprint plan at kickoff with weekly milestones.',
+  },
+  {
+    q: 'How does pricing work?',
+    a: 'Projects start at $5,000 and are scoped fixed-price after a free 30-minute discovery call. We split payments 40% on kickoff, 40% at design review, 20% on launch. No hidden fees, no hourly billing.',
+  },
+  {
+    q: 'Do you work with international clients?',
+    a: 'Yes. We are async-first and operate across UTC+5 (Tashkent), with active clients in the US, EU, and GCC. We overlap at least 4 working hours with every timezone we serve.',
+  },
+  {
+    q: 'What happens after launch?',
+    a: 'Every project ships with 30 days of complimentary post-launch support for bug fixes and minor adjustments. We also offer monthly retainers for ongoing engineering, design iterations, and growth work.',
+  },
+  {
+    q: 'Can we see more of your work?',
+    a: 'The portfolio on this site is public-friendly. We have additional case studies under NDA that we share during discovery calls. Reach out and we will send relevant samples for your industry.',
+  },
+  {
+    q: 'Do you sign NDAs?',
+    a: 'Yes, routinely. We can countersign your standard NDA or use ours before any sensitive material is shared in the discovery phase.',
+  },
+];
