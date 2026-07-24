@@ -1,5 +1,4 @@
-
-import dilshod from './dilshod.jpg';
+import person from './IMG_6470.jpeg'
 
 export const services = [
   {
@@ -98,7 +97,7 @@ export const team = [
     id: 1,
     name: 'Islombek Ravshanov',
     role: 'Creative Director',
-    avatar: dilshod,
+    avatar: person,
     social: {
       github: '#',
       linkedin: '#',
@@ -108,7 +107,7 @@ export const team = [
     id: 2,
     name: 'Dilshod Zayniddinov',
     role: 'Lead Designer',
-    avatar: dilshod,
+    avatar: person,
     social: {
       github: '#',
       dribbble: '#',
@@ -118,7 +117,7 @@ export const team = [
     id: 3,
     name: 'Asadbek Alisherov',
     role: 'Full-Stack Developer',
-    avatar: dilshod,
+    avatar: person,
     social: {
       github: '#',
       linkedin: '#',
@@ -128,7 +127,7 @@ export const team = [
     id: 4,
     name: 'Jaloliddin Ravshanov',
     role: 'Mobile Developer',
-    avatar: dilshod,
+    avatar: person,
     social: {
       twitter: '#',
       github: '#',
