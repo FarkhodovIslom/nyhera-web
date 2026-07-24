@@ -40,10 +40,10 @@ export function Hero() {
       >
         <a
           href="#work"
-          className="w-full sm:w-auto min-touch-target px-8 py-3.5 rounded-xl bg-accent hover:bg-accent-dark text-white font-display font-bold text-xs tracking-wider uppercase transition-all transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 shadow-lg shadow-accent/20"
+          className="group w-full sm:w-auto min-touch-target px-8 py-3.5 rounded-xl border border-accent text-accent hover:bg-accent hover:text-white font-display font-bold text-xs tracking-wider uppercase transition-all flex items-center justify-center gap-2"
         >
           <span>View Portfolio</span>
-          <ArrowRight className="w-4 h-4" />
+          <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
         </a>
         <a
           href="#contact"
