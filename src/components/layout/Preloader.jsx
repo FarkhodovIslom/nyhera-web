@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 /**
- * Preloader: shows on every fresh page load, fades out after ~700ms.
+ * Preloader: shows on every fresh page load, fades out after ~1500ms.
  * Sits above the grain overlay (z-10000) so the brand mark is presented
  * against a clean canvas.
  */
@@ -10,7 +10,7 @@ export function Preloader() {
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => setHidden(true), 700);
+    const timer = setTimeout(() => setHidden(true), 1000);
     return () => clearTimeout(timer);
   }, []);
 
@@ -21,15 +21,15 @@ export function Preloader() {
           key="preloader"
           initial={{ opacity: 1 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-0 z-[10000] bg-bg flex items-center justify-center"
+          exit={{ opacity: 0, transition: { duration: 0.85, ease: [0.25, 1, 0.5, 1] } }}
+          className="fixed inset-0 z-[10000] bg-bg flex items-center justify-center pointer-events-none"
           aria-hidden="true"
         >
           <motion.div
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, delay: 0.08 }}
+            exit={{ opacity: 0, y: -8, scale: 0.96 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="flex items-center gap-3"
           >
             <picture>

@@ -29,7 +29,7 @@ export function Navbar() {
             initial={{ y: -20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="liquid-glass rounded-full px-6 py-3 flex items-center justify-between shadow-2xl"
+            className="liquid-glass rounded-xl px-6 py-3 flex items-center justify-between shadow-2xl"
           >
             {/* Brand */}
             <a href="#hero" className="flex items-center gap-2 group min-touch-target">

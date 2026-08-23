@@ -191,8 +191,8 @@ export const process = [
 ];
 
 export const stats = [
-  { number: '50+', label: 'Projects Delivered' },
-  { number: '98%', label: 'Client Satisfaction' },
+  { number: '6+', label: 'Projects Delivered' },
+  { number: '100%', label: 'Client Satisfaction' },
   { number: '24/7', label: 'Support Available' },
 ];
 
